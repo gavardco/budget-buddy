@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Design System - Application de Gestion Budgétaire
+  Style: Professionnel, institutionnel, orienté données
+  Inspirations: Linear, Notion, ERP modernes
+*/
+
+@layer base {
+  :root {
+    /* Couleurs principales - Bleu institutionnel */
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Bleu professionnel */
+    --primary: 217 91% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Gris neutre pour éléments secondaires */
+    --secondary: 214 20% 94%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 20% 92%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 217 91% 45%;
+
+    --radius: 0.5rem;
+
+    /* Statuts - couleurs sémantiques */
+    --status-draft: 217 91% 60%;
+    --status-draft-bg: 217 91% 97%;
+    --status-submitted: 38 92% 50%;
+    --status-submitted-bg: 38 92% 95%;
+    --status-validated: 142 71% 45%;
+    --status-validated-bg: 142 71% 95%;
+    --status-rejected: 0 84% 60%;
+    --status-rejected-bg: 0 84% 97%;
+    --status-returned: 262 83% 58%;
+    --status-returned-bg: 262 83% 97%;
+
+    /* Catégories budget */
+    --cat-investissement: 217 91% 55%;
+    --cat-fonctionnement: 168 76% 42%;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 222 47% 18%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* KPI Cards */
+    --kpi-requested: 217 91% 55%;
+    --kpi-validated: 142 71% 45%;
+    --kpi-spent: 38 92% 50%;
+    --kpi-remaining: 262 83% 58%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 20% 96%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 47% 18%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 222 47% 15%;
+    --muted-foreground: 215 16% 55%;
+
+    --accent: 222 47% 18%;
+    --accent-foreground: 210 20% 96%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 47% 20%;
+    --input: 222 47% 20%;
+    --ring: 217 91% 55%;
+
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 217 91% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 12%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 222 47% 12%;
+    --sidebar-ring: 217 91% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+}
+
+@layer components {
+  /* Status badges */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .status-draft {
+    background-color: hsl(var(--status-draft-bg));
+    color: hsl(var(--status-draft));
+  }
+  
+  .status-submitted {
+    background-color: hsl(var(--status-submitted-bg));
+    color: hsl(var(--status-submitted));
+  }
+  
+  .status-validated {
+    background-color: hsl(var(--status-validated-bg));
+    color: hsl(var(--status-validated));
+  }
+  
+  .status-rejected {
+    background-color: hsl(var(--status-rejected-bg));
+    color: hsl(var(--status-rejected));
+  }
+  
+  .status-returned {
+    background-color: hsl(var(--status-returned-bg));
+    color: hsl(var(--status-returned));
+  }
+
+  /* Category badges */
+  .category-investissement {
+    @apply bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400;
+  }
+
+  .category-fonctionnement {
+    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400;
+  }
+
+  /* KPI Cards */
+  .kpi-card {
+    @apply relative overflow-hidden rounded-lg border bg-card p-4;
+  }
+
+  .kpi-card-requested {
+    @apply border-l-4;
+    border-left-color: hsl(var(--kpi-requested));
+  }
+
+  .kpi-card-validated {
+    @apply border-l-4;
+    border-left-color: hsl(var(--kpi-validated));
+  }
+
+  .kpi-card-spent {
+    @apply border-l-4;
+    border-left-color: hsl(var(--kpi-spent));
+  }
+
+  .kpi-card-remaining {
+    @apply border-l-4;
+    border-left-color: hsl(var(--kpi-remaining));
+  }
+
+  /* Data table styles */
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider bg-muted/50;
+  }
+
+  .data-table td {
+    @apply px-4 py-3 border-b border-border;
+  }
+
+  .data-table tr:hover td {
+    @apply bg-muted/30;
+  }
+
+  /* Form styles */
+  .form-section {
+    @apply space-y-4 rounded-lg border bg-card p-6;
+  }
+
+  .form-label {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  /* Sidebar navigation */
+  .nav-item {
+    @apply flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors;
+  }
+
+  .nav-item-active {
+    @apply bg-sidebar-accent text-sidebar-primary;
+  }
+
+  .nav-item:hover:not(.nav-item-active) {
+    @apply bg-sidebar-accent/50;
+  }
+}
